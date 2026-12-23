@@ -8,9 +8,9 @@ public class DbHandler {
     public void DbConnection() throws SQLException {
         try {
             Class.forName("org.postgresql.Driver");
-            String user_name = "postgres";
-            String pass = "REDACTED_PASSWORD";
-            String con_url = "jdbc:postgresql://localhost:5432/postgres";
+            String user_name = System.getenv("DB_USER");
+            String pass = System.getenv("DB_PASSWORD");
+            String con_url = System.getenv("DB_URL");
             connection = DriverManager.getConnection(con_url, user_name, pass);
         }catch (Exception e) {
             service.ErorMessage(
